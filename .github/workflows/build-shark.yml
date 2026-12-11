@@ -17,7 +17,7 @@ jobs:
           packages: platform-tools
       - name: Install Android SDK and NDK
         run: |
-          sdkmanager "platform-tools" "platforms;android-30" "build-tools;30.0.3" "ndk;21.4.7075529"
+          sdkmanager "platform-tools" "platforms;android-31" "build-tools;30.0.3" "ndk;21.4.7075529"
           yes | sdkmanager --licenses >/dev/null
           printf 'sdk.dir=%s\nndk.dir=%s/ndk/21.4.7075529\n' "$ANDROID_HOME" "$ANDROID_HOME" > Gatyo_Client_ImGui/local.properties
       - name: Build debug APK
