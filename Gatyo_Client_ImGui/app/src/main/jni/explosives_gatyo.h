@@ -27,6 +27,7 @@
 
 #if defined(__aarch64__)
 #include <sys/uio.h>
+#include <sys/syscall.h>
 #include <unistd.h>
 
 namespace Ex {
@@ -68,7 +69,7 @@ enum ExDim { EX_DIM_OVERWORLD = 0, EX_DIM_NETHER = 1, EX_DIM_END = 2, EX_DIM_UNK
 // Lectura que falla en vez de crashear si la direccion no es valida.
 static bool ExSafeRead(uintptr_t address, void* out, size_t size) {
 	struct iovec local = {out, size}, remote = {(void*)address, size};
-	return process_vm_readv(getpid(), &local, 1, &remote, 1, 0) == (ssize_t)size;
+	return syscall(__NR_process_vm_readv, getpid(), &local, 1, &remote, 1, 0) == (ssize_t)size;
 }
 
 // Dimension del BlockSource por la vtable de su objeto Dimension. Cualquier

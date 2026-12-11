@@ -14,6 +14,8 @@
 // al apagar el modulo o con el boton de panico.
 
 #include <sys/uio.h>
+#include <unistd.h>
+#include <sys/syscall.h>
 
 #if defined(__aarch64__)
 namespace GatyoNoRender {
@@ -33,7 +35,7 @@ namespace GatyoNoRender {
 // Lectura que falla en vez de crashear si la direccion no es valida.
 static bool GatyoSafeRead(uintptr_t address, void* out, size_t size) {
 	struct iovec local = {out, size}, remote = {(void*)address, size};
-	return process_vm_readv(getpid(), &local, 1, &remote, 1, 0) == (ssize_t)size;
+	return syscall(__NR_process_vm_readv, getpid(), &local, 1, &remote, 1, 0) == (ssize_t)size;
 }
 
 static uintptr_t g_noRenderOptions = 0;
