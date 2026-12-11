@@ -13,11 +13,13 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - name: Install Android SDK and NDK
         run: |
-          sdkmanager \"platform-tools\" \"platforms;android-30\" \"build-tools;30.0.3\" \"ndk;21.4.7075529\"
+          sdkmanager "platform-tools" "platforms;android-30" "build-tools;30.0.3" "ndk;21.4.7075529"
           yes | sdkmanager --licenses >/dev/null
-          printf 'sdk.dir=%s\nndk.dir=%s/ndk/21.4.7075529\n' \"$ANDROID_HOME\" \"$ANDROID_HOME\" > Gatyo_Client_ImGui/local.properties
+          printf 'sdk.dir=%s\nndk.dir=%s/ndk/21.4.7075529\n' "$ANDROID_HOME" "$ANDROID_HOME" > Gatyo_Client_ImGui/local.properties
       - name: Build debug APK
         working-directory: Gatyo_Client_ImGui
         run: |
@@ -28,8 +30,8 @@ jobs:
           mkdir -p artifacts
           cp Gatyo_Client_ImGui/app/build/outputs/apk/debug/app-debug.apk artifacts/Shark-debug.apk
           SO_PATH=$(find Gatyo_Client_ImGui/app/build -type f -name libReverseSigma.so | grep '/arm64-v8a/' | head -n 1)
-          test -n \"$SO_PATH\"
-          cp \"$SO_PATH\" artifacts/libReverseSigma.so
+          test -n "$SO_PATH"
+          cp "$SO_PATH" artifacts/libReverseSigma.so
       - uses: actions/upload-artifact@v4
         with:
           name: shark-build
