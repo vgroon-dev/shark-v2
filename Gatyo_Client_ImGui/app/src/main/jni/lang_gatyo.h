@@ -841,6 +841,7 @@
 // propias del Chat.
 #define GATYO_EXTRA_STRINGS(X) \
 	X(TabPlus999,          "+999 Aura", "+999 Aura") \
+        X(TabGatoAuraX,        "GatoAuraX", "GatoAuraX") \
 	X(TipP9Rotation,       "Silent solo cambia lo que recibe el servidor; desde Strafe también giran tu cabeza y tu cuerpo. AirHvH Pro, Adaptive, Apex, Spectre y Aegis predicen el movimiento del rival.", "Silent only changes what the server receives; from Strafe on your head and body turn too. AirHvH Pro, Adaptive, Apex, Spectre and Aegis predict the target's movement.") \
 	X(TipP9VertOffset,     "Solo lo usa AirHvH Pro: sube o baja el punto al que apunta.", "Only AirHvH Pro uses it: raises or lowers the aim point.") \
 	X(AuraSwitch,          "Cambio de arma", "Weapon switch") \
